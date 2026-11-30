@@ -1,0 +1,567 @@
+/* =====================================================================
+   GLIDE WEBSITE — STYLES
+   How the page looks: colours, fonts, sizes, spacing.
+
+   QUICK EDITS
+   - Colours ........ the ":root" block just below
+   - Fonts .......... the three "--font-" lines in ":root"
+                      (the fonts themselves are loaded in index.html)
+   - Sky colours .... the ".sky" block
+   - Text sizes ..... search for "font-size"
+   ===================================================================== */
+
+/* ---------- basic reset ---------- */
+body{ margin:0; }
+img{ max-width:100%; }
+
+/* ---------- COLOURS AND FONTS (change these to restyle the whole site) ----------
+   These match the app's indigo look (Glide-Mac/Views/MiniUi/MiniStyle.swift). */
+:root{
+  color-scheme:dark;
+
+  /* surfaces of the app windows */
+  --chrome:#181B45;       /* indigo behind the app's header and sidebar */
+  --app:#121320;          /* the app's page colour */
+  --sidebar:#121320;
+  --tile:#1A1D36;         /* panels, pills, cards */
+  --sep:#2E3252;          /* thin lines */
+  --selected:#2B2F5A;     /* hovered / selected panels */
+
+  /* text */
+  --label:#ECEDF7;        /* main text */
+  --prose:#DADDF6;        /* paragraphs */
+  --soft:#B4B9E0;         /* supporting text */
+  --secondary:#9399C4;    /* small labels */
+  --tertiary:#8388AD;     /* faintest readable text */
+  --marker:#4A4E72;       /* empty checkboxes, "##" markers */
+
+  /* accents */
+  --accent:#8E9AF5;       /* periwinkle: links, ticks, selected things */
+  --gold:#F2A65A;         /* amber: times, due dates, "today" */
+  --now:#FF6B5E;          /* the red "now" line */
+  --coral:#F0865C;
+  --mint:#45C3A3;         /* green: "up next", note tags */
+  --night:#171B3F;        /* top of the evening sky */
+
+  --traffic-red:#FF5F57;
+  --traffic-yellow:#FEBC2E;
+  --traffic-green:#28C840;
+
+  /* fonts (loaded in index.html) */
+  --font-display:'Bricolage Grotesque','Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --font-ui:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Menlo,monospace;
+
+  --ease-snap:cubic-bezier(0.16, 1, 0.3, 1);
+  --r-tile:10px;
+}
+
+*{ box-sizing:border-box; }
+body{
+  background:var(--app);
+  color:var(--label);
+  font-family:var(--font-ui);
+  font-size:16px;
+}
+h1,h2,h3{
+  font-family:var(--font-display);
+  font-stretch:87.5%;              /* the app's SemiCondensed cut */
+  font-weight:700; letter-spacing:-0.02em; text-wrap:balance; margin:0;
+}
+p{ margin:0; }
+.mono{ font-family:var(--font-mono); }
+
+/* A calm evening sky in the app's own periwinkle: deep blue overhead where
+   the headline sits, soft pink and peach only at the horizon. Friendly, not ember. */
+.sky{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(42% 30% at 80% 70%, rgba(255,226,170,0.30), transparent 72%),
+    /* a soft warm glow sitting just above the horizon */
+    radial-gradient(120% 22% at 50% 96%, rgba(255,196,150,0.35), transparent 70%),
+    /* night blue overhead, through periwinkle and lavender, to a gentle peach horizon */
+    linear-gradient(180deg, #171B3F 0%, #222A63 30%, #343F8E 52%, #5560B8 68%, #7F7EC4 79%, #B391BC 87%, #DCA2A6 93%, #EDB596 100%);
+}
+/* the reading side of the hero stays deep blue so the headline has something to pop against */
+.scrim{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:linear-gradient(90deg, rgba(23,27,63,0.9) 0%, rgba(23,27,63,0.66) 34%, rgba(23,27,63,0) 60%);
+}
+@media (max-width:900px){ .scrim{ background:rgba(23,27,63,0.28); } }   /* light, so the clouds stay white */
+#bg-canvas{ position:fixed; inset:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
+
+.wrap{ max-width:1180px; margin:0 auto; padding-left:40px; padding-right:40px; }
+@media (max-width:760px){ .wrap{ padding-left:20px; padding-right:20px; } }
+.band{ position:relative; z-index:1; }
+/* The reading stretch is not a separate black panel: it is the same evening
+   sky, deepened to its own top colour, fading in and out with no edge. Clouds
+   and the plane stay faintly visible behind it, so the page is one sky. */
+.sheet{
+  --sep:rgba(240,237,227,0.16);
+  background:linear-gradient(180deg,
+    rgba(23,27,63,0) 0,
+    rgba(23,27,63,0.9) 150px,
+    rgba(23,27,63,0.9) calc(100% - 170px),
+    rgba(23,27,63,0) 100%);
+  padding:150px 0 110px;
+}
+@media (max-width:760px){ .sheet{ padding-top:120px; } }
+
+.icon{ width:16px; height:16px; flex-shrink:0; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.icon.fill{ fill:currentColor; stroke-width:1.2; }
+
+/* buttons: the app's primary is the label colour itself, not a brand blue */
+.btn{
+  font-family:var(--font-ui); font-weight:700; font-size:16px;
+  border:none; border-radius:var(--r-tile); padding:13px 22px; min-height:46px; cursor:pointer;
+  transition:transform 120ms ease-out, opacity 120ms ease-out, background 160ms ease-out;
+}
+.btn:active{ transform:scale(0.96); opacity:0.7; }   /* PressableButtonStyle */
+.btn-primary{ background:var(--label); color:var(--app); }
+.btn-primary:hover{ background:#fff; }
+.btn-ghost{ background:var(--tile); color:var(--label); padding:10px 16px; font-size:14.5px; min-height:44px; }
+.btn-ghost:hover{ background:var(--selected); }
+.btn:focus-visible, .chip:focus-visible, .tk:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+/* ---------- header: the app's toolbar pill, as the site's wordmark ---------- */
+.topbar{
+  position:sticky; top:env(safe-area-inset-top, 0px); z-index:20;
+  background:rgba(23,27,63,0.9);
+  border-bottom:1px solid rgba(240,237,227,0.1);
+}
+.topbar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; padding-bottom:12px; }
+.pill{
+  background:var(--tile); border-radius:999px; padding:7px 13px;
+  display:inline-flex; align-items:center; gap:11px; color:var(--label);
+  box-shadow:inset 0 0 0 1px rgba(240,237,227,0.06);
+}
+.pill b{ font-family:var(--font-display); font-stretch:87.5%; font-weight:800; font-size:13px; letter-spacing:0.01em; }
+.pill .on{ background:var(--accent); color:var(--app); border-radius:999px; padding:4px 8px; margin:-4px -4px; display:flex; }
+.wordmark b{ font-size:15px; }
+
+/* ---------- hero ---------- */
+.hero{
+  padding:64px 0 96px;
+  display:grid; grid-template-columns:0.9fr 1.1fr; gap:52px; align-items:center;
+}
+@media (max-width:900px){ .hero{ grid-template-columns:1fr; gap:40px; padding-top:32px; } }
+.hero{ --tone:var(--gold); }
+.sim{ --tone:var(--coral); }
+.files-sec{ --tone:var(--accent); }
+.features-sec{ --tone:var(--mint); }
+.how{ --tone:var(--gold); }
+.soon-sec{ --tone:var(--accent); }
+.hl{ color:var(--tone); }
+/* the "Coming soon" label above the hero headline */
+.badge{
+  display:inline-flex; align-items:center; gap:9px; margin-bottom:20px;
+  padding:7px 14px 7px 11px; border-radius:999px;
+  background:rgba(242,166,90,0.14); border:1px solid rgba(242,166,90,0.35);
+  color:var(--gold); font-size:14px; font-weight:700; letter-spacing:0.01em;
+}
+.badge-dot{ width:8px; height:8px; border-radius:50%; background:var(--gold); animation:badge-pulse 2.4s ease-in-out infinite; }
+@keyframes badge-pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(242,166,90,0.55); } 60%{ box-shadow:0 0 0 7px rgba(242,166,90,0); } }
+.hero h1{ font-size:clamp(40px, 5.4vw, 68px); line-height:1.0; font-weight:800; text-shadow:0 2px 24px rgba(15,18,48,0.55); }
+.hero-sub{ font-size:19px; line-height:1.55; color:var(--label); max-width:480px; margin-top:22px; text-shadow:0 1px 14px rgba(15,18,48,0.6); }
+.hero-actions{ display:flex; align-items:center; gap:16px; margin-top:28px; flex-wrap:wrap; }
+.reassure{ font-size:15.5px; font-weight:500; color:#E6E4F2; }
+.now-caption{ margin-top:22px; font-size:13px; color:#D5D8F2; display:flex; align-items:center; gap:8px; }
+.now-dot{ width:8px; height:8px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+
+/* ---------- THE APP WINDOWS (sidebar timeline + toolbar + note) ---------- */
+.app{
+  display:grid; grid-template-columns:200px minmax(0,1fr);
+  background:var(--app); border:1px solid var(--sep); border-radius:14px; overflow:hidden;
+  box-shadow:0 36px 70px -34px rgba(4,5,20,0.85);
+  text-align:left;
+}
+@media (max-width:560px){ .app{ grid-template-columns:1fr; } .rail{ display:none; } }
+
+/* --- sidebar: the timeline --- */
+.rail{
+  background:linear-gradient(180deg, var(--chrome) 0, var(--app) 170px);
+  border-right:1px solid var(--sep);
+  padding:14px 12px 14px; display:flex; flex-direction:column; gap:9px; min-width:0;
+}
+.traffic{ display:flex; gap:7px; margin-bottom:4px; }
+.traffic span{ width:10px; height:10px; border-radius:50%; display:block; }
+.traffic .r{ background:var(--traffic-red); }
+.traffic .y{ background:var(--traffic-yellow); }
+.traffic .g{ background:var(--traffic-green); }
+.rail-label{ font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.12em; color:var(--accent); }
+.rail-date{ font-family:var(--font-display); font-stretch:87.5%; font-size:21px; font-weight:700; line-height:1; margin-top:-4px; }
+/* the little week strip */
+.week{ display:grid; grid-template-columns:repeat(7,1fr); background:rgba(0,0,0,0.28); border-radius:9px; padding:6px 4px; text-align:center; }
+.week i{ font-style:normal; font-family:var(--font-mono); font-size:8px; color:var(--tertiary); display:block; margin-bottom:3px; }
+.week b{ font-size:10.5px; font-weight:600; color:var(--soft); display:inline-flex; width:19px; height:19px; align-items:center; justify-content:center; border-radius:50%; }
+.week .today i{ color:var(--gold); }
+.week .today b{ background:var(--gold); color:var(--app); }
+/* a day group: "TODAY  2 left" */
+.grp-h{ display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.1em; color:var(--tertiary); margin-top:6px; }
+.grp-h.today span:first-child{ color:var(--gold); }
+.timeline{ display:flex; flex-direction:column; gap:4px; }
+/* one task on the timeline: time on the left, card on the right */
+.tl{ display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:7px; align-items:center; }
+.tl-h{ font-family:var(--font-mono); font-size:9.5px; color:var(--gold); text-align:right; font-variant-numeric:tabular-nums; }
+.tl-b{ background:rgba(142,154,245,0.15); border-left:2px solid var(--accent); border-radius:7px; padding:7px 9px; min-width:0; }
+.tl-b b{ display:block; font-size:12px; font-weight:700; line-height:1.25; overflow-wrap:anywhere; }
+.tl-b span{ display:block; font-family:var(--font-mono); font-size:9px; color:var(--accent); margin-top:3px; }
+.tl-b .up-tag{ color:var(--gold); letter-spacing:0.08em; margin:0 0 3px; }
+.tl.up .tl-b{ background:rgba(69,195,163,0.16); border-left-color:var(--mint); }
+.tl.up .tl-b span:last-child{ color:var(--mint); }
+.tl.done .tl-b{ opacity:0.55; }
+.tl.done .tl-b b{ text-decoration:line-through; }
+/* the red "now" line */
+.tl-now{ display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:7px; align-items:center; }
+.tl-now span{ font-family:var(--font-mono); font-size:9.5px; color:var(--now); text-align:right; }
+.tl-now::after{ content:""; height:1.5px; background:var(--now); border-radius:1px; }
+.someday{ margin-top:auto; padding-top:8px; font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.1em; color:var(--tertiary); }
+
+/* --- main pane: toolbar, breadcrumb, note --- */
+.pane{ padding:12px 18px 22px; min-width:0; display:flex; flex-direction:column; gap:12px; }
+.toolbar{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.toolbar .pill{ padding:6px 12px; gap:10px; }
+.toolbar .icon{ width:14px; height:14px; }
+.tab{ display:inline-flex; align-items:center; gap:7px; background:var(--selected); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:600; max-width:100%; }
+.tab::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+.crumbs{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:11px; color:var(--tertiary); padding-bottom:10px; border-bottom:1px solid var(--sep); }
+.crumbs b{ color:var(--label); font-weight:600; }
+.crumbs .mono{ font-size:10px; }
+.crumbs .saved::before{ content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--mint); margin:0 5px 1px 8px; }
+
+/* --- a note: title, paragraphs, headings, code, tasks --- */
+.editor{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; font-size:14px; line-height:1.5; padding-left:22px; }
+.n-title{ font-family:var(--font-display); font-stretch:87.5%; font-size:27px; font-weight:800; line-height:1.05; letter-spacing:-0.02em; color:var(--label); }
+.n-meta{ font-family:var(--font-mono); font-size:10px; color:var(--tertiary); margin-bottom:6px; }
+.n-h2{ position:relative; font-family:var(--font-display); font-stretch:87.5%; font-size:18px; font-weight:700; color:var(--label); margin-top:8px; }
+.n-title, .n-h2{ position:relative; }
+.n-title::before, .n-h2::before{                      /* the faint "#" / "##" in the margin */
+  position:absolute; right:calc(100% + 8px); top:50%; transform:translateY(-50%);
+  font-family:var(--font-mono); font-size:10px; font-weight:400; color:var(--marker); letter-spacing:0;
+}
+.n-title::before{ content:"#"; }
+.n-h2::before{ content:"##"; }
+.nt{ color:var(--prose); max-width:100%; }
+.nt code{ font-family:var(--font-mono); font-size:0.88em; background:rgba(255,255,255,0.08); border-radius:4px; padding:1px 5px; color:var(--label); }
+.nt.typing{ display:flex; align-items:center; gap:2px; min-height:22px; }
+.caret{ width:2px; height:16px; background:var(--accent); animation:blink 1s step-end infinite; }
+@keyframes blink{ 50%{ opacity:0; } }
+[hidden]{ display:none !important; }
+
+/* a task row: checkbox, name, coloured tags */
+.tk{
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px 9px; max-width:100%;
+  font:inherit; text-align:left; color:var(--label); background:none; border:0; padding:3px 0; cursor:pointer;
+}
+.cb{
+  width:15px; height:15px; flex-shrink:0; border:1.5px solid var(--marker); border-radius:4px;
+  display:flex; align-items:center; justify-content:center;
+  transition:background 140ms ease-out, border-color 140ms ease-out;
+}
+.tk:hover .cb{ border-color:var(--accent); }
+.tk.done .cb{ background:var(--accent); border-color:var(--accent); }
+.tk.done .cb::after{ content:"\2713"; font-size:10px; font-weight:800; color:var(--app); line-height:1; }
+.tk.done .tk-name{ color:var(--tertiary); text-decoration:line-through; }
+.tag{ position:relative; font-family:var(--font-mono); font-size:10.5px; line-height:1; padding:4px 6px; border-radius:4px; cursor:help; }
+.tag.amber{ background:rgba(242,166,90,0.16); color:var(--gold); }
+.tag.green{ background:rgba(69,195,163,0.16); color:var(--mint); }
+.tag.blue{ background:rgba(142,154,245,0.18); color:var(--accent); }
+.tag.grey{ background:rgba(255,255,255,0.07); color:var(--soft); }
+/* hover a tag to see what it means (wording from the app's Settings > Syntax) */
+.tag[data-tip]:hover::after{
+  content:attr(data-tip); position:absolute; left:0; bottom:calc(100% + 7px); z-index:5;
+  background:var(--label); color:var(--app); font:600 12px/1 var(--font-ui);
+  padding:6px 8px; border-radius:6px; white-space:nowrap;
+}
+
+/* the demo's real input: same line as the note, no box */
+.sim-form{ width:100%; margin-top:4px; }
+.sim-input{
+  width:100%; min-width:0; font:inherit; font-size:16px; color:var(--label);
+  background:transparent; border:0; outline:0; padding:7px 0; caret-color:var(--accent);
+  box-shadow:0 1px 0 var(--sep);
+}
+.sim-input::placeholder{ color:var(--tertiary); opacity:1; }
+.sim-input:focus{ box-shadow:0 2px 0 var(--accent); }
+.sim-hint{ font-family:var(--font-mono); font-size:12.5px; color:var(--soft); min-height:20px; padding:2px 0 0 22px; }
+.sim-hint b{ color:var(--gold); font-weight:500; }
+
+/* working toolbar buttons and note tiles in the "findable" window */
+.tb-btn{
+  position:relative; background:none; border:0; color:inherit; cursor:pointer;
+  padding:4px 8px; margin:-4px -4px; border-radius:999px; display:flex;
+  transition:background 140ms ease-out, color 140ms ease-out;
+}
+.tb-btn::before{ content:""; position:absolute; inset:-9px -5px; }   /* bigger click area */
+.tb-btn:hover{ background:rgba(255,255,255,0.1); }
+.tb-btn.on{ background:var(--accent); color:var(--app); }
+.tb-btn:focus-visible, .folder:focus-visible, .result:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+#files-app{ min-height:380px; }   /* same height in every view, so switching never shifts the page */
+.find-input{
+  width:100%; font:inherit; font-size:16px; color:var(--label);
+  background:var(--tile); border:0; border-radius:8px; padding:10px 12px; outline:0;
+}
+.find-input::placeholder{ color:var(--tertiary); opacity:1; }
+.find-input:focus{ box-shadow:inset 0 0 0 1.5px var(--accent); }
+.results{ display:flex; flex-direction:column; gap:5px; margin-top:10px; }
+.result{
+  font:inherit; font-size:14px; text-align:left; color:var(--label); cursor:pointer;
+  background:var(--tile); border:0; border-radius:6px; padding:7px 10px;
+}
+.result .mono{ font-size:11px; color:var(--secondary); margin-right:8px; }
+.result mark{ background:rgba(242,166,90,0.3); color:inherit; border-radius:2px; }
+.empty{ color:var(--secondary); font-size:14px; padding:6px 2px; }
+
+.item-land{ animation:land 360ms var(--ease-snap) both; }
+@keyframes land{ from{ opacity:0.2; transform:translateY(-6px); } to{ opacity:1; transform:translateY(0); } }
+
+.folders{ display:grid; grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); gap:10px; }
+.folder{ font:inherit; text-align:left; color:var(--label); border:0; cursor:pointer; background:var(--tile); border-radius:var(--r-tile); padding:14px; transition:background 140ms ease-out, transform 120ms ease-out; }
+.folder:hover{ background:var(--selected); }
+.folder:active{ transform:scale(0.97); }
+.folder b{ display:block; font-size:14.5px; font-weight:600; }
+.folder .mono{ display:block; font-size:11.5px; color:var(--secondary); margin-top:6px; }
+.folder .peek{ display:block; font-size:12.5px; line-height:1.4; color:var(--soft); margin-top:8px; }
+
+/* ---------- sections ---------- */
+section h2{ font-size:clamp(30px, 3.8vw, 44px); line-height:1.05; font-weight:800; }
+.lede{ color:var(--prose); font-size:18.5px; line-height:1.6; margin-top:16px; max-width:600px; }
+
+.sim{ padding:0 0 104px; }
+.try-hint{ font-size:16px; font-weight:600; color:var(--label); margin:28px 0 12px; }
+.chips{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+.chip{
+  font-family:var(--font-mono); font-size:14px; color:var(--label);
+  background:var(--tile); border:0; border-radius:8px; padding:12px 14px; min-height:44px; cursor:pointer;
+  box-shadow:inset 0 0 0 1px var(--sep);
+  transition:box-shadow 160ms ease-out, color 160ms ease-out, transform 120ms ease-out;
+}
+.chip:hover{ box-shadow:inset 0 0 0 1px var(--secondary); color:var(--label); }
+.chip:active{ transform:scale(0.96); }
+.chip.used{ opacity:0.45; }
+.sim-app{ max-width:640px; min-height:300px; }
+
+.files-sec{ padding:0 0 104px; }
+.split{ display:grid; grid-template-columns:0.8fr 1.2fr; gap:52px; align-items:center; }
+@media (max-width:900px){ .split{ grid-template-columns:1fr; gap:32px; } }
+
+.features-sec{ padding:0 0 104px; }
+/* ---------- mini window section (Glide in the menu bar) ---------- */
+.mini-sec{ padding:0 0 104px; }
+.mini-grid{ margin-top:36px; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:22px; }
+@media (max-width:980px){
+  .mini-grid{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; }
+  .mini-shot{ flex:0 0 min(320px, 82vw); scroll-snap-align:start; }
+}
+.mini-shot{ margin:0; }
+.mini-shot figcaption{ font-family:var(--font-display); font-stretch:87.5%; font-size:20px; font-weight:700; margin-bottom:12px; }
+/* a slice of a Mac desktop: menu bar on top, the mini window hanging below it */
+.mini-screen{
+  position:relative; height:540px; overflow:hidden;
+  background:linear-gradient(180deg, #23286a 0%, #1a1e4c 100%);
+  border:1px solid var(--sep); border-radius:16px; padding:0 18px;
+}
+.mini-screen::after{                       /* fades the bottom out, as if the window continues */
+  content:""; position:absolute; left:0; right:0; bottom:0; height:70px;
+  background:linear-gradient(180deg, rgba(26,30,76,0), #1a1e4c); pointer-events:none;
+}
+.menubar{ display:flex; justify-content:flex-end; align-items:center; gap:12px; padding:7px 2px 9px; font-size:11px; font-weight:600; color:var(--label); white-space:nowrap; }
+.menubar .icon{ width:13px; height:13px; }
+.mb-plane{ display:flex; padding:2px 6px; border-radius:5px; background:rgba(255,255,255,0.18); }
+/* the mini window itself: indigo header fading into the page colour (MiniStyle.swift) */
+.mini{
+  height:600px; border-radius:14px; overflow:hidden; display:flex; flex-direction:column;
+  background:linear-gradient(180deg, var(--chrome) 0, var(--chrome) 40px, var(--app) 140px);
+  border:1px solid rgba(255,255,255,0.08); box-shadow:0 24px 50px -20px rgba(0,0,0,0.6);
+}
+.mini-head{ display:flex; align-items:center; gap:8px; padding:10px 10px 8px; }
+.mini-pill{ display:inline-flex; align-items:center; gap:7px; padding:5px 8px; border-radius:999px; background:rgba(0,0,0,0.28); border:1px solid rgba(255,255,255,0.08); }
+.mini-pill b{ font-family:var(--font-display); font-stretch:87.5%; font-weight:800; font-size:10.5px; }
+.mini-pill .icon{ width:12px; height:12px; }
+.mini-pill i{ display:flex; padding:3px; border-radius:6px; font-style:normal; }
+.mini-pill i.on{ background:rgba(255,255,255,0.16); }
+.mini-pill.tight{ gap:9px; padding:6px 9px; }
+.mini-title{ flex:1; text-align:right; font-family:var(--font-display); font-stretch:87.5%; font-weight:700; font-size:15px; line-height:1.05; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mini-body{ flex:1; padding:4px 12px 10px; display:flex; flex-direction:column; gap:7px; overflow:hidden; }
+.mini-body .timeline{ gap:5px; }
+.mini-add{ margin:0 10px 12px; display:flex; align-items:center; gap:8px; padding:9px 11px; border-radius:9px; background:rgba(255,255,255,0.05); color:var(--tertiary); font-size:11.5px; }
+.mini-add .icon{ width:12px; height:12px; }
+/* the note view, a little smaller than the big window's */
+.mini-note{ padding-left:14px; font-size:12.5px; gap:5px; }
+.mini-note .n-title{ font-size:21px; }
+.mini-note .n-h2{ font-size:14.5px; margin-top:4px; }
+.mini-note .n-title::before, .mini-note .n-h2::before{ display:none; }
+.mini-note .tk{ font-size:12.5px; gap:4px 7px; }
+.mini-note .tag{ font-size:9.5px; padding:3px 5px; }
+.mini-foot{ display:flex; justify-content:space-between; padding:9px 14px 12px; border-top:1px solid var(--sep); font-family:var(--font-mono); font-size:10px; color:var(--tertiary); }
+/* the month grid */
+.month{ background:rgba(0,0,0,0.28); border-radius:10px; padding:10px 8px 8px; }
+.month-h{ font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; color:var(--soft); padding:0 4px 8px; }
+.month-dow, .month-grid{ display:grid; grid-template-columns:repeat(7, 1fr); text-align:center; }
+.month-dow i{ font-style:normal; font-family:var(--font-mono); font-size:8.5px; color:var(--tertiary); padding-bottom:4px; }
+.month-grid span{ display:flex; flex-direction:column; align-items:center; height:30px; }
+.month-grid b{ display:inline-flex; align-items:center; justify-content:center; width:21px; height:21px; border-radius:50%; font-size:11px; font-weight:600; color:var(--label); }
+.month-grid .past b{ color:var(--tertiary); }
+.month-grid .today b{ background:var(--gold); color:var(--app); }
+.month-grid em{ width:4px; height:4px; border-radius:50%; background:var(--accent); margin-top:1px; }
+
+/* ---------- GitHub link in the top bar ---------- */
+.top-actions{ display:flex; align-items:center; gap:8px; }
+.icon-link{ display:inline-flex; align-items:center; gap:7px; text-decoration:none; }
+.icon-link .icon{ width:16px; height:16px; }
+@media (max-width:480px){ .icon-link span{ display:none; } }   /* phones: just the icon */
+
+/* ---------- footer ---------- */
+/* fades in from the sky instead of starting with a hard edge */
+/* fades in from the sky in the same dusky plum as the sunset, so it never turns muddy */
+.footer{ background:linear-gradient(180deg, rgba(44,36,74,0) 0%, rgba(44,36,74,0.45) 35%, rgba(36,30,62,0.82) 75%, rgba(30,26,54,0.92) 100%); padding-top:90px; }
+.footer-in{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding-top:26px; padding-bottom:30px; font-size:14px; color:var(--soft); }
+.footer a{ display:inline-flex; align-items:center; gap:7px; color:var(--label); text-decoration:none; font-weight:600; }
+.footer a:hover{ color:var(--accent); }
+.footer .icon{ width:16px; height:16px; }
+
+/* ---------- finished features: one row per group ---------- */
+.feature-rows{ margin-top:40px; }
+.f-row{
+  --dot:var(--accent);
+  display:grid; grid-template-columns:minmax(200px, 280px) minmax(0,1fr); gap:24px 56px;
+  padding:36px 0; border-top:1px solid var(--sep);
+}
+.f-row:last-child{ border-bottom:1px solid var(--sep); }
+.f-row.amber{ --dot:var(--gold); }
+.f-row.green{ --dot:var(--mint); }
+@media (max-width:860px){ .f-row{ grid-template-columns:1fr; padding:28px 0; } }
+/* left: group name with its colour dot, and a one-line summary */
+.f-side{ position:sticky; top:96px; align-self:start; }   /* the group name stays in view while you read its list */
+@media (max-width:860px){ .f-side{ position:static; } }
+.f-side h3{ display:flex; align-items:center; gap:10px; font-size:30px; line-height:1.1; }
+.f-side h3::before{ content:""; width:10px; height:10px; border-radius:50%; background:var(--dot); flex-shrink:0; }
+.f-side p{ color:var(--soft); font-size:16.5px; line-height:1.5; margin-top:10px; max-width:26ch; }
+/* right: the features, two per line on wide screens */
+.f-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:26px 40px; }
+@media (max-width:620px){ .f-list{ grid-template-columns:1fr; gap:20px; } }
+.f-list li{ display:flex; gap:12px; align-items:flex-start; }
+.f-tick{ width:20px; height:20px; flex-shrink:0; margin-top:1px; }
+.f-tick circle{ fill:color-mix(in srgb, var(--dot) 18%, transparent); stroke:var(--dot); stroke-width:1.5; }
+.f-tick path{ fill:none; stroke:var(--dot); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.f-list b{ display:block; font-size:18px; font-weight:700; color:var(--label); line-height:1.3; }
+/* the lead feature: full width, a little larger */
+.f-list li.lead{ grid-column:1 / -1; padding-bottom:22px; border-bottom:1px solid rgba(46,50,82,0.6); }
+.f-list li.lead b{ font-size:21px; }
+.f-list li.lead span{ font-size:17px; max-width:56ch; }
+.f-list li.lead .f-tick{ width:22px; height:22px; margin-top:2px; }
+.f-list span{ display:block; color:var(--soft); font-size:16px; line-height:1.55; margin-top:4px; }
+
+/* ---------- coming soon: quiet columns ---------- */
+.soon-cols{ margin-top:36px; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:36px 40px; align-items:start; }   /* one column per group */
+@media (max-width:1000px){ .soon-cols{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width:560px){ .soon-cols{ grid-template-columns:1fr; } }
+.soon-col h3{
+  font-family:var(--font-ui); font-stretch:normal; letter-spacing:0;
+  font-size:17px; font-weight:700; color:var(--label);
+  padding-bottom:12px; margin-bottom:6px; border-bottom:1px solid var(--sep);
+}
+.soon-col ul{ list-style:none; margin:0; padding:0; }
+/* a small note under a group, e.g. "Don't want AI?" */
+.soon-note{
+  margin-top:12px; padding:12px 14px; border-radius:12px;
+  background:rgba(142,154,245,0.1); border:1px solid rgba(142,154,245,0.25);
+  color:var(--label); font-size:14.5px; line-height:1.45;
+}
+
+.soon-col li{ position:relative; padding:7px 0 7px 22px; color:var(--soft); font-size:16px; line-height:1.45; }
+/* a small dashed circle: planned, not done */
+.soon-col li::before{
+  content:""; position:absolute; left:0; top:12px; width:11px; height:11px;
+  border:1.5px dashed var(--tertiary); border-radius:50%;
+}
+
+.how{ padding:0 0 104px; }
+.steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:30px; }
+@media (max-width:760px){ .steps{ grid-template-columns:1fr; } }
+.step{ border-top:1px solid var(--sep); padding-top:16px; }
+.step-num{ font-family:var(--font-mono); font-size:14px; font-weight:500; color:var(--tone); }
+.step h3{ font-size:23px; margin-top:10px; }
+.step p{ color:var(--soft); font-size:16.5px; line-height:1.6; margin-top:10px; }
+
+.soon-sec{ padding:0 0 84px; }
+
+/* the sign-off sits low in the sky, where it is lightest, so it brings its own evening-blue backing */
+.closing-band::before{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(90deg, rgba(23,27,63,0.86) 0%, rgba(23,27,63,0.6) 42%, rgba(23,27,63,0) 72%);
+  -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 140px), transparent 100%);
+          mask-image:linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 140px), transparent 100%);
+}
+@media (max-width:900px){ .closing-band::before{ background:rgba(23,27,63,0.32); } }
+.closing{ padding:110px 0 120px; --tone:var(--gold); }
+.closing h2{ font-size:clamp(34px, 4.6vw, 56px); line-height:1.02; font-weight:800; max-width:640px; text-shadow:0 2px 24px rgba(15,18,48,0.55); }
+.closing p{ font-size:19px; line-height:1.55; color:var(--label); max-width:460px; margin:18px 0 28px; text-shadow:0 1px 14px rgba(15,18,48,0.6); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+}
+
+/* ---------- your own pictures (set them in content.js > images) ---------- */
+/* A screenshot that replaces one of the drawn app windows */
+.shot{
+  display:block; width:100%; height:auto;
+  border:1px solid var(--sep); border-radius:14px;
+  box-shadow:0 36px 70px -34px rgba(0,0,0,0.75);
+}
+/* Your logo in the header pill */
+.logo-img{ height:24px; width:auto; display:block; margin:-3px 0; }
+
+/* ---------- top bar: the current page's link ---------- */
+.btn-ghost.on{ background:var(--selected); }
+a.wordmark{ text-decoration:none; }
+a.btn{ text-decoration:none; display:inline-flex; align-items:center; }
+@media (max-width:480px){ #header-about{ padding-left:12px; padding-right:12px; } }
+
+/* ---------- about page ---------- */
+.about-hero{ padding:44px 0 12px; max-width:820px; margin:0 auto; text-align:center; }
+.about-hero h1{ font-size:clamp(40px, 5.8vw, 72px); line-height:1.02; font-weight:800; text-shadow:0 2px 24px rgba(15,18,48,0.55); }
+.about-hero .hero-sub{ margin-left:auto; margin-right:auto; max-width:560px; }
+.about-pills{ list-style:none; margin:20px 0 0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+.about-pills li{ padding:9px 16px; border-radius:999px; background:rgba(26,29,54,0.82); border:1px solid var(--sep); font-weight:600; font-size:15px; color:var(--label); }
+.about-story, .about-values, .about-team{ padding:0 0 44px; }
+/* tighter spacing on the About page only (the home page keeps its own) */
+.sheet:has(.about-story){ padding:56px 0 16px; background:linear-gradient(180deg, rgba(23,27,63,0) 0, rgba(23,27,63,0.9) 56px, rgba(23,27,63,0.9) calc(100% - 80px), rgba(23,27,63,0) 100%); }
+main:has(.about-hero) .closing{ padding:40px 0 56px; }
+.about-story{ display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:48px; align-items:start; }
+.story-text{ display:flex; flex-direction:column; gap:18px; max-width:58ch; }
+.story-text p{ color:var(--soft); font-size:19px; line-height:1.6; margin:0; }
+.story-text p:first-child{ color:var(--label); font-size:clamp(21px, 2.4vw, 26px); line-height:1.45; }
+.goals{ list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+.goal{ --dot:var(--accent); display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:16px; align-content:start; padding:18px 20px; border-radius:18px; border:1px solid var(--sep); background:rgba(26,29,54,0.78); transition:transform 220ms var(--ease-snap), border-color 220ms ease-out; }
+.goal:hover{ transform:translateY(-3px); border-color:var(--dot); }
+.goal.green{ --dot:var(--mint); }
+.goal.amber{ --dot:var(--gold); }
+.goal.coral{ --dot:var(--now); }
+.goal-mark{ grid-row:1 / 3; width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; color:var(--dot); background:rgba(255,255,255,0.06); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.07); }
+.goal-mark .icon{ width:24px; height:24px; }
+.goal-mark b{ font-family:var(--font-display); font-size:24px; font-weight:800; }
+.goal h3{ margin:0; font-size:22px; color:var(--label); }
+.goal p{ margin:4px 0 0; color:var(--soft); font-size:16px; line-height:1.5; }
+@media (max-width:760px){ .about-story{ grid-template-columns:minmax(0,1fr); gap:20px; } .goals{ grid-template-columns:minmax(0,1fr); } .about-hero{ padding:28px 0 8px; } }
+.team{ margin-top:30px; display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:28px; }
+.person b{ display:block; font-size:18px; font-weight:700; margin-top:14px; }
+.person span{ display:block; color:var(--soft); font-size:15.5px; margin-top:3px; }
+.avatar{
+  width:96px; height:96px; border-radius:50%; overflow:hidden;
+  background:var(--tile); border:1px solid var(--sep);
+  display:flex; align-items:center; justify-content:center;
+}
+.avatar img{ width:100%; height:100%; object-fit:cover; }
+.avatar span{ font-family:var(--font-display); font-stretch:87.5%; font-size:32px; font-weight:800; color:var(--accent); }
+
+/* ---------- home page: tighter spacing around "Ready when you are" ---------- */
+main:has(.soon-sec) .soon-sec{ padding-bottom:24px; }
+main:has(.soon-sec) .sheet{ padding-bottom:24px; background:linear-gradient(180deg, rgba(23,27,63,0) 0, rgba(23,27,63,0.9) 150px, rgba(23,27,63,0.9) calc(100% - 80px), rgba(23,27,63,0) 100%); }
+main:has(.soon-sec) .closing{ padding:44px 0 36px; }
+main:has(.soon-sec) ~ .footer{ padding-top:24px; }
+
+/* ---------- hero: the beta download link, with the small print on its own line ---------- */
+.btn-download{ display:inline-flex; align-items:center; justify-content:center; text-decoration:none; font-size:16px; min-height:46px; padding:13px 22px; box-shadow:inset 0 0 0 1px rgba(236,237,247,0.35); }
+.btn-download:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+.hero-actions .reassure#hero-small{ flex-basis:100%; }
